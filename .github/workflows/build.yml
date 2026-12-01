@@ -1,0 +1,18 @@
+name: build-dex
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          mkdir -p classes out
+          javac --release 8 -d classes LqVol.java
+          D8="$(ls -d "$ANDROID_HOME"/build-tools/*/d8 | sort -V | tail -n 1)"
+          "$D8" --min-api 26 --output out classes/*.class
+          mv out/classes.dex out/lqvol.dex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lqvol
+          path: out/lqvol.dex
