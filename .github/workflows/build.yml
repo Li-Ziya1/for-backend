@@ -19,5 +19,5 @@ jobs:
         working-directory: LiQinghe
       - uses: actions/upload-artifact@v4
         with:
-          name: LiQinghe-debug
+          name: LiQingheGameSpace
           path: LiQinghe/app/build/outputs/apk/debug/*.apk
