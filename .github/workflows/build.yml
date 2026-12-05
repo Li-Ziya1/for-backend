@@ -15,9 +15,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.11.1
-      - run: gradle :app:assembleDebug --no-daemon --stacktrace
+      - run: gradle :app:assembleRelease --no-daemon --stacktrace
         working-directory: LiQinghe
       - uses: actions/upload-artifact@v4
         with:
-          name: LiQingheGameSpace
-          path: LiQinghe/app/build/outputs/apk/debug/*.apk
+          name: LiQingheGameSpace-release
+          path: LiQinghe/app/build/outputs/apk/release/*.apk
