@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q LiQinghe-phase1.zip
+      - run: unzip -q zy1-Mistrall.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -16,8 +16,9 @@ jobs:
         with:
           gradle-version: 9.3.1
       - run: gradle :app:assembleRelease --no-daemon --stacktrace
-        working-directory: LiQinghe
+        working-directory: Mistrall
       - uses: actions/upload-artifact@v4
         with:
-          name: LiQingheGameSpace-release
-          path: LiQinghe/app/build/outputs/apk/release/*.apk
+          name: MistrallSpace-release
+          path: Mistrall/app/build/outputs/apk/release/*.apk
+
