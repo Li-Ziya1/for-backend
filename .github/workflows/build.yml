@@ -16,7 +16,7 @@ jobs:
         with:
           gradle-version: 9.3.1
       - run: gradle :app:assembleRelease --no-daemon --stacktrace
-        working-directory: Mistrall
+        working-directory: Moyumi
       - uses: actions/upload-artifact@v4
         with:
           name: Moyumi-app
