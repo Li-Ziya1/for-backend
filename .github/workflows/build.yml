@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q zy1-Mistrall.zip
+      - run: unzip -q Moyumi.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,5 +19,5 @@ jobs:
         working-directory: Mistrall
       - uses: actions/upload-artifact@v4
         with:
-          name: MistrallSpace-release
-          path: Mistrall/app/build/outputs/apk/release/*.apk
+          name: Moyumi-app
+          path: Moyumi/app/build/outputs/apk/release/*.apk
